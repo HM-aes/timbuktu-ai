@@ -5,6 +5,7 @@ import ProductHero from "@/components/products/product-hero";
 import { ProductDetailSection } from "@/components/products/product-detail-section";
 import NotifyForm from "@/components/products/notify-form";
 import ProductCta from "@/components/products/cta";
+import ProductApproach from "@/components/products/product-approach";
 import type { ProductDefinition } from "@/lib/products";
 export default function TankSlimPage({ product }: { product: ProductDefinition }) {
   return (
@@ -44,6 +45,8 @@ export default function TankSlimPage({ product }: { product: ProductDefinition }
           TODO: Add product-specific security evidence.
         </p>
       </ProductDetailSection>
+
+      <ProductApproach productName={product.name} />
 
       <Section className="tone-panel">
         <div className="gutter section-block mx-auto max-w-[36rem]">

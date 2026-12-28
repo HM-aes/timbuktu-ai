@@ -1,5 +1,5 @@
 ---
-name: Timbuktu AI Solutions
+name: Intel AI
 description: Secure AI systems, architected and built by one specialist — production-grade, online or air-gapped.
 colors:
   background: "oklch(0.145 0.010 262)"
@@ -153,7 +153,7 @@ components:
     textColor: "{colors.foreground}"
 ---
 
-# Design System: Timbuktu AI Solutions
+# Design System: Intel AI
 
 ## Overview
 
@@ -172,7 +172,7 @@ changes.
 
 The register follows the Atomist SaaS template's discipline (framed column,
 hairline cells, large plain h2 with one accented phrase, a muted lede, a live
-product stage under the hero) while keeping Timbuktu's own palette, fonts and
+product stage under the hero) while keeping Intel AI's own palette, fonts and
 content. Nothing decorates for its own sake: the dot field appears only behind
 the two centred statement/CTA blocks, ambient light appears only on the hero
 showcase stage, and page-level motion is limited to four moments (hero settle,
@@ -233,7 +233,7 @@ Scoped to `.arch-stage` in `globals.css`, with a light and a dark value each so 
 
 ### Hierarchy
 - **Display** (500, 40→60px fluid, line-height 1.05, tracking −0.025em): the hero h1 only, centred, capped at 16ch.
-- **Headline XL** (500, 44→108px fluid, line-height 0.98, tracking −0.04em, `.headline-xl`): the homepage hero h1 ("Build AI. Build it secure."). One per page. The hero also carries the TIMBUKTU AI wordmark as clipped, 8%-foreground background type — decoration inside the hero, never its own section.
+- **Headline XL** (500, 44→108px fluid, line-height 0.98, tracking −0.04em, `.headline-xl`): the homepage hero h1 ("Build AI. Build it secure."). One per page. The hero also carries the INTEL AI wordmark as clipped, 8%-foreground background type — decoration inside the hero, never its own section.
 - **Title** (500, 30→48px fluid, line-height 1.1, tracking −0.02em): every section h2 and the contact h2; capped at 20ch inside the heading block; one phrase wrapped in `.accent`.
 - **Statement** (500, 24→40px fluid, line-height 1.15): the single centred Philosophy pull-quote that reveals word by word on scroll.
 - **Lede** (400, 17px → 18px at ≥640px, line-height 1.6, muted): the paragraph under an h2 or the hero h1; 36rem max in heading blocks, 38rem under the hero.
@@ -350,7 +350,7 @@ rather than a colour change.
 - Three rows ("The risk / The design / The proof") divided by hairlines top, bottom and between; mono label in a 6.5rem column from 640px, 15px muted body beside it.
 
 ### Navigation
-- **Header:** 80px bar, brand mark left (amber line glyph + 20px semibold "Timbuktu" with a regular-weight muted "AI"), centred plain links from 768px (15px, weight 400, muted → foreground on hover or `aria-current`), primary `.btn-sm` on the right, 40px hairline-bordered menu button below 768px.
+- **Header:** 80px bar, brand mark left (amber line glyph + 20px semibold "Intel" with a regular-weight muted "AI"), centred plain links from 768px (15px, weight 400, muted → foreground on hover or `aria-current`), primary `.btn-sm` on the right, 40px hairline-bordered menu button below 768px.
 - **Mobile menu:** slides open (height + opacity, 0.3s) under the header hairline; links are 48px rows separated by hairlines, full-width primary button at the bottom.
 - **Footer:** same frame; 15px medium column headings, 14px `nav-link` items, hairline-topped 13px legal line.
 
@@ -426,3 +426,10 @@ Control transitions are 0.2s (buttons, nav links, tabs; button lift uses `cubic-
 - **Closing block (`FinalCta`, `.closing-*`).** No longer a centred heading over two pills. A split that shares the frame's hairlines: on the left the claim, the lede, one solid "Book a call", a quiet "Explore the products" and the email as a text link, over the dot field; on the right three terms of the call (about 30 minutes, no slide deck, one person) as a definition list divided by hairlines. 1.2fr / 0.8fr from 1024px, stacked below. The terms restate the contact page; keep the two in step.
 - **Button order.** "Book a call" is the primary here, as PRODUCT.md says. The amber `tone="signal"` button is no longer used on a light surface, where its white label did not meet contrast; it remains in the dark footer card.
 - **Secure RAG stack.** In the pinned layout each card is centred in the stack, level with the step list, instead of hanging from the top with empty stage beneath it.
+
+### 2026-11-17 — Three-part site structure and the dashboard carousel
+- **One job per page.** `/` says who this is and what they do, then hands off: hero → request trace (what we do) → product teasers → philosophy teaser → who builds it → book a call. Product depth lives on `/products/[slug]`, the full philosophy on `/approach`, the pre-call questions (`CallFaq`) on `/contact`. Header: Home, Products, Approach, Contact; Writing is in the footer only.
+- **Product teasers (`ProductTeasers`, `.teaser-*`).** One ruled cell per product (name, status pill, one-line promise, link), sharing the frame's hairlines: 1 column, 2 from 720px, 4 from 1200px. Not floating cards.
+- **Dashboard window (`DashboardCarousel`, `.dash-*`).** The section's one signature motion, a cinematic viewport. One window with `--radius-2xl` corners and a fixed 16:9 body (screens `object-fit: contain`, never cropped) on the deep brown `stage-object--ink` ground, a tab per screen beneath it. Width is `min(100%, 54rem, (100svh − 21rem) × 16/9)`, so window and tabs always fit the viewport. GSAP: an entrance from a rounded clip-path aperture (brightness 0.35 → 1, scale 0.9 → 1, screen 1.18 → 1, tabs staggered), an iris cut between screens (clip-path circle, blur 10px → 0, scale 1.14 → 1; the outgoing screen sinks to 0.94 and darkens) and a slow push-in while a screen holds. The active tab's 5s amber line drives autoplay; it pauses on hover, on focus, below 35% visibility and before the entrance. Reduced motion: no GSAP, no autoplay. Chosen in a live session on 2026-11-17, replacing a bent WebGL FlexCarousel that made the products hard to read.
+- **Philosophy teaser.** The existing statement (`ScrollReveal`) plus one line and "Read our approach". The three principles moved to `lib/approach.ts` and also appear as "Our approach" on every product page.
+- **Products route.** The four route folders collapsed into `app/products/[slug]/page.tsx` (`generateStaticParams`, `dynamicParams = false`); URLs unchanged.

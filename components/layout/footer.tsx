@@ -7,6 +7,7 @@ import {
   BOOKING_URL,
   CONTACT_EMAIL,
   CONTACT_URL,
+  HOME_URL,
   PRODUCTS_INDEX,
   PRODUCT_ROUTES,
   WRITING_URL,
@@ -25,10 +26,11 @@ const COLUMNS = [
   {
     heading: "Company",
     links: [
+      { label: "Home", href: HOME_URL },
       { label: "All products", href: PRODUCTS_INDEX },
       { label: "Approach", href: APPROACH_URL },
-      { label: "Writing", href: WRITING_URL },
       { label: "Contact", href: CONTACT_URL },
+      { label: "Writing", href: WRITING_URL },
     ],
   },
 ] as const;
@@ -82,8 +84,7 @@ export default function Footer() {
           <FooterWordmark />
           <div className="footer-legal">
             <p>
-              © {new Date().getFullYear()} Timbuktu AI Solutions · KVK-registered, Netherlands · Operating
-              from Porto
+              © {new Date().getFullYear()} Intel AI · Hassan Mohamed · Built in Porto
             </p>
             <div className="flex items-center gap-5">
               <p>Your data stays yours.</p>

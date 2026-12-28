@@ -88,6 +88,14 @@
   --radius-xl:  var(--radius-panel);     /* diagram / dashboard panels */
   --radius-2xl: calc(var(--radius-panel) * 1.5);
   --radius-3xl: calc(var(--radius-panel) * 2);
+  --color-sidebar-ring:          var(--sidebar-ring);
+  --color-sidebar-border:          var(--sidebar-border);
+  --color-sidebar-accent-foreground:          var(--sidebar-accent-foreground);
+  --color-sidebar-accent:          var(--sidebar-accent);
+  --color-sidebar-primary-foreground:          var(--sidebar-primary-foreground);
+  --color-sidebar-primary:          var(--sidebar-primary);
+  --color-sidebar-foreground:          var(--sidebar-foreground);
+  --color-sidebar:          var(--sidebar);
 }
 
 /* ── Base ────────────────────────────────────────────────────────────── */
@@ -107,9 +115,8 @@ body {
   color: var(--foreground);
 }
 
-/* ── Brand: the Timbuktu gateway ──────────────────────────────────────
-   Mark: charcoal on light, warm ivory on dark; the passage is --signal.
-   Monument: sandstone by day, dark earth by night; same light inside. */
+/* ── Brand: the Intel AI mark ─────────────────────────────────────────
+   Aperture mark: neutral stroke on dark; the core is --signal. */
 :root,
 .light,
 [data-theme="light"] {
@@ -192,7 +199,7 @@ body {
   --header-py:              0.9375rem; /* vertical padding inside header */
   --control-px:             1.5rem;   /* 24px */
   --radius-control:         0.5rem;   /* 8px   buttons, inputs, chips */
-  --radius-panel:           0.75rem;  /* 12px  dashboards, diagrams */
+  --radius-panel:           1.25rem;  /* 20px  cards, dashboards, diagrams */  --sidebar:          hsl(0 0% 98%);  --sidebar-foreground:          hsl(240 5.3% 26.1%);  --sidebar-primary:          hsl(240 5.9% 10%);  --sidebar-primary-foreground:          hsl(0 0% 98%);  --sidebar-accent:          hsl(240 4.8% 95.9%);  --sidebar-accent-foreground:          hsl(240 5.9% 10%);  --sidebar-border:          hsl(220 13% 91%);  --sidebar-ring:          hsl(217.2 91.2% 59.8%);
 
 }
 @media (max-width: 639px) {
@@ -480,7 +487,7 @@ body {
   .brand-lockup-link:focus-visible::after {
     opacity: 0.55;
   }
-  /* TIMBUKTU AI lockup — company mark (~36–44px tall in header) */
+  /* INTEL AI lockup — company mark (~36–44px tall in header) */
   .brand-lockup {
     position: relative;
     z-index: 1;
@@ -532,7 +539,6 @@ body {
   }
   .brand-wordmark-primary,
   .brand-wordmark-accent,
-  .brand-wordmark-ltd,
   .brand-region {
     background-repeat: no-repeat;
     background-size: 220% 100%;
@@ -552,14 +558,6 @@ body {
     font-weight: 600;
     letter-spacing: -0.022em;
     color: var(--signal);
-    -webkit-text-fill-color: currentColor;
-  }
-  .brand-wordmark-ltd {
-    margin-inline-start: 0.38em;
-    font-size: 0.62em;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: color-mix(in srgb, var(--foreground) 62%, var(--muted-foreground) 38%);
     -webkit-text-fill-color: currentColor;
   }
 
@@ -636,9 +634,7 @@ body {
   .brand-lockup-link:hover .brand-wordmark-primary,
   .brand-lockup-link:focus-visible .brand-wordmark-primary,
   .brand-lockup-link:hover .brand-wordmark-accent,
-  .brand-lockup-link:focus-visible .brand-wordmark-accent,
-  .brand-lockup-link:hover .brand-wordmark-ltd,
-  .brand-lockup-link:focus-visible .brand-wordmark-ltd {
+  .brand-lockup-link:focus-visible .brand-wordmark-accent {
     color: transparent;
     -webkit-text-fill-color: transparent;
     background-image: linear-gradient(
@@ -660,9 +656,7 @@ body {
   [data-theme="dark"] .brand-lockup-link:hover .brand-wordmark-primary,
   [data-theme="dark"] .brand-lockup-link:focus-visible .brand-wordmark-primary,
   [data-theme="dark"] .brand-lockup-link:hover .brand-wordmark-accent,
-  [data-theme="dark"] .brand-lockup-link:focus-visible .brand-wordmark-accent,
-  [data-theme="dark"] .brand-lockup-link:hover .brand-wordmark-ltd,
-  [data-theme="dark"] .brand-lockup-link:focus-visible .brand-wordmark-ltd {
+  [data-theme="dark"] .brand-lockup-link:focus-visible .brand-wordmark-accent {
     background-image: linear-gradient(
       180deg,
       #f5f5f6 0%,
@@ -1622,18 +1616,17 @@ body {
   .pill--hero {
     --pill-accent: var(--signal);
     min-height: 2rem;
-    max-width: min(100%, 22rem);
+    max-width: min(100%, 28rem);
     padding-inline: clamp(0.6875rem, 0.5rem + 1.2vw, 1.0625rem);
-    font-size: clamp(0.625rem, 0.52rem + 0.45vw, 0.71875rem);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border-color: color-mix(in srgb, var(--signal) 42%, var(--line));
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    border-color: color-mix(in srgb, var(--signal) 28%, var(--line));
     color: color-mix(in srgb, var(--foreground) 88%, var(--signal-soft) 12%);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--foreground) 20%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--signal) 8%, transparent),
-      0 6px 18px -12px color-mix(in srgb, var(--signal) 30%, transparent);
+      inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--signal) 6%, transparent);
   }
   .pill--hero::after {
     opacity: 0.7;
@@ -1808,6 +1801,74 @@ body {
     .hero-gateway { --tk-h: clamp(6.5rem, 16svh, 8.5rem); }
   }
   .hero-gateway-slot { bottom: calc(var(--tk-h) * 0.25); }
+
+  /* Brand-first hero copy: badge → name → line → lede → CTAs → trust. */
+  .hero-copy {
+    padding-bottom: calc(var(--tk-h) * 1.35 + 2rem);
+    gap: 0;
+  }
+  .hero-brand {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    font-size: clamp(2.375rem, 0.55rem + 8.2vw, 7.5rem);
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .hero-brand-ai {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .hero-line {
+    margin-top: clamp(1.25rem, 2.5svh, 2rem);
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    font-size: clamp(1.375rem, 0.85rem + 2vw, 2.5rem);
+    text-wrap: balance;
+    max-width: min(22ch, 100%);
+    overflow: hidden;
+  }
+  .hero-char, .hero-word { display: inline-block; will-change: transform, opacity; }
+  .hero-line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-char, .hero-word { will-change: auto; }
+  }
+
+  /* First-visit intro — hide before hydrate (prevents header CTA flash on refresh). */
+  html[data-intro="pending"] [data-intro-nav-shell] {
+    visibility: hidden;
+  }
+  html[data-intro="pending"] .hero-gateway [data-hero-badge],
+  html[data-intro="pending"] .hero-gateway [data-hero-brand],
+  html[data-intro="pending"] .hero-gateway [data-hero-line],
+  html[data-intro="pending"] .hero-gateway [data-hero-lede],
+  html[data-intro="pending"] .hero-gateway [data-hero-cta],
+  html[data-intro="pending"] .hero-gateway [data-hero-trust],
+  html[data-intro="pending"] .hero-gateway [data-monument],
+  html[data-intro="pending"] .hero-gateway [data-wm-wrap],
+  html[data-intro="pending"] .hero-gateway [data-hero-grid] {
+    opacity: 0;
+  }
+  .hero-lede {
+    margin-top: clamp(1.25rem, 2.5svh, 1.75rem);
+    max-width: 40rem; /* ~640px */
+  }
+  .hero-cta {
+    margin-top: clamp(1.75rem, 3.5svh, 2.75rem);
+  }
+  .hero-trust {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
 
   @keyframes tk-float {
     0%, 100% { transform: translateY(0); }
@@ -2625,3 +2686,242 @@ html { scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) t
 }
 .closing-term dt { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; color: var(--foreground); }
 .closing-term dd { max-width: 38ch; font-size: 0.9375rem; line-height: 1.6; color: var(--muted-foreground); }
+
+/* ── Product teasers (homepage) — one ruled cell per product ───────────── */
+.teaser-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.teaser { border-bottom: 1px solid var(--line); }
+.teaser:last-child { border-bottom: 0; }
+.teaser-link {
+  display: flex; flex-direction: column; height: 100%;
+  padding: 1.75rem var(--space-gutter);
+  transition: background-color 0.3s ease;
+}
+.teaser-link:hover { background: color-mix(in srgb, var(--foreground) 3%, transparent); }
+.teaser-link:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.teaser-link > :last-child { margin-top: auto; padding-top: 1.5rem; }
+@media (min-width: 720px) {
+  .teaser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teaser:nth-child(odd) { border-right: 1px solid var(--line); }
+  .teaser:nth-last-child(-n + 2):nth-child(odd), .teaser:last-child { border-bottom: 0; }
+  .teaser-link { padding: 2rem var(--space-cell-md); }
+}
+@media (min-width: 1200px) {
+  .teaser-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .teaser { border-bottom: 0; border-right: 1px solid var(--line); }
+  .teaser:last-child { border-right: 0; }
+  .teaser-link { padding: 2.25rem var(--space-cell-lg); }
+}
+
+/* ── Dashboard window (homepage products) — cinematic viewport, a tab per screen ── */
+@keyframes dash-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.dash-stage { padding: clamp(1.75rem, 3.5vw, 3rem) clamp(1rem, 4vw, 3rem); }
+/* Width follows the viewport height so window + tabs always fit on screen. */
+.dash { width: min(100%, 54rem, max(22rem, calc((100svh - 21rem) * 16 / 9))); margin-inline: auto; }
+.dash-window {
+  position: relative; overflow: hidden; border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: var(--radius-2xl); background: #0b0c10;
+  box-shadow: 0 60px 120px -60px rgb(0 0 0 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  will-change: transform;
+}
+.dash-bar { padding: 0.7rem 1.1rem; border-bottom: 1px solid rgb(255 255 255 / 0.09); font-size: 0.875rem; }
+.dash-mask { display: block; overflow: hidden; }
+.dash-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.dash-name { color: rgb(255 255 255 / 0.92); font-weight: 500; }
+.dash-route { color: rgb(255 255 255 / 0.6); }
+.dash-body { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0e1014; }
+.dash-img { position: absolute; inset: 0; display: grid; place-items: center; padding: 2.5%; opacity: 0; background: #0e1014; }
+.dash-img[data-active] { opacity: 1; }
+.dash-img img { width: 100%; height: 100%; object-fit: contain; transform: scale(var(--kb, 1)); }
+.dash-tabs {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(8.5rem, 1fr); gap: 1rem;
+  margin-top: 1.25rem; overflow-x: auto; scrollbar-width: none;
+}
+.dash-tab {
+  display: flex; flex-direction: column; gap: 0.2rem; padding: 0.25rem 0; text-align: left;
+  color: rgb(255 255 255 / 0.6); cursor: pointer; transition: color 0.3s ease;
+}
+.dash-tab:hover, .dash-tab[aria-selected="true"] { color: rgb(255 255 255 / 0.95); }
+.dash-tab:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-control); }
+.dash-tab-title { font-size: 0.9375rem; font-weight: 500; }
+.dash-tab-sub { font-size: 0.8125rem; color: rgb(255 255 255 / 0.55); }
+.dash-track {
+  position: relative; display: block; height: 2px; margin-top: 0.65rem; overflow: hidden;
+  border-radius: 999px; background: rgb(255 255 255 / 0.12);
+}
+.dash-progress {
+  position: absolute; inset: 0; transform-origin: left; background: var(--signal-soft);
+  animation: dash-fill 5s linear forwards; animation-play-state: paused;
+}
+.dash[data-playing] .dash-progress { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .dash-progress { animation: none; transform: scaleX(1); }
+}
+
+/* ── Products portal: header + cinematic frame with four product scenes ──
+   Defaults are the finished, stacked state: header, then the four products
+   one under another on a cool paper ground. That is what phones, short
+   windows, reduced motion and a failed script get.
+   `data-mode="pinned"` is set by ProductsStage when the scroll sequence runs:
+   the stage becomes a 100svh pin, the frame is clipped (clip-path is written
+   by GSAP) and the scenes are layered. See dashboard-animation.md. */
+.portal { position: relative; }
+.portal__char, .portal__word { display: inline-block; }
+.portal[data-mode="pinned"] .portal__headline,
+.portal[data-mode="pinned"] .portal__lede { overflow: visible; }
+.portal[data-active] :is(.portal__char, .portal__word) { will-change: transform, opacity; }
+.portal__head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--space-section-y) 2.5rem;
+}
+@media (min-width: 640px) { .portal__head-grid { padding-top: var(--space-section-y-md); padding-bottom: 3rem; } }
+.portal__eyebrow { margin-bottom: 2rem; }
+.portal__headline { max-width: 14ch; }
+.portal__lede { max-width: 36rem; margin-top: 1.5rem; }
+@media (min-width: 1024px) {
+  .portal__head-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 3rem;
+    padding-top: var(--space-section-y-lg); padding-bottom: 3.5rem;
+  }
+  .portal__eyebrow { grid-column: 1 / -1; margin-bottom: 3rem; }
+  .portal__headline { grid-column: 1 / span 7; }
+  .portal__lede { grid-column: 8 / span 5; margin-top: 0; align-self: end; padding-bottom: 0.5rem; }
+}
+
+.portal__edge { display: none; }
+.portal__frame { position: relative; overflow: clip; }
+/* Paper room: cool ivory ground, charcoal type, dark dashboards sit on top.
+   Ink/paper stay fixed so the portal reads the same in light and dark theme. */
+.portal__inner {
+  position: relative; isolation: isolate; width: 100%;
+  --portal-paper: oklch(0.975 0.008 92);
+  --portal-ink: oklch(0.24 0.008 262);
+  --portal-ink-soft: color-mix(in srgb, var(--portal-ink) 58%, transparent);
+  --portal-dot: color-mix(in srgb, var(--portal-ink) 9%, transparent);
+  color: var(--portal-ink);
+}
+.portal__bg {
+  position: absolute; inset: -8%; z-index: -1;
+  background:
+    radial-gradient(42% 48% at 50% 56%, color-mix(in srgb, var(--signal) 10%, transparent), transparent 72%),
+    radial-gradient(var(--portal-dot) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--portal-paper);
+}
+.portal__glow {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(46% 52% at 50% 56%, color-mix(in srgb, var(--signal) 12%, transparent), transparent 72%);
+}
+.portal__scenes {
+  display: grid; gap: clamp(3rem, 9vw, 5rem);
+  max-width: 46rem; margin: 0 auto; padding: clamp(2.75rem, 8vw, 4.5rem) var(--space-gutter);
+  list-style: none;
+}
+.portal__stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.portal__window { width: 100%; margin: 0; will-change: auto; }
+.portal__window .dash-caption { font-size: 0.8125rem; }
+/* A definite track, so the image's 100% height resolves and `contain` holds. */
+.portal__window .dash-img { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+/* Stacked: each window takes its screenshot's own shape, so a narrow screen
+   shows the whole image at full width. */
+.portal__window .dash-body { aspect-ratio: var(--shot-ratio, 1.7778); }
+.portal__caption {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 0.875rem 2.5rem;
+}
+.portal__title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem 0.875rem; }
+.portal__name {
+  font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+}
+.portal__pitch { display: grid; gap: 0.5rem; max-width: 26rem; }
+.portal__promise {
+  font-size: 1rem; line-height: 1.5;
+  color: var(--portal-ink-soft); text-wrap: pretty;
+}
+.portal__link {
+  display: inline-flex; align-items: center; gap: 0.375rem; width: fit-content;
+  font-size: 0.9375rem; font-weight: 500; color: var(--portal-ink);
+  transition: color 0.2s ease;
+}
+.portal__link:hover { color: var(--signal); }
+.portal__link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-control); }
+.portal__rail { display: none; }
+
+/* Pinned sequence */
+.portal[data-mode="pinned"] { height: 100svh; overflow: clip; --portal-ratio: 16 / 9; }
+/* Portrait screens have height to spare: a taller window shows more of each screenshot. */
+@media (max-aspect-ratio: 4 / 5) { .portal[data-mode="pinned"] { --portal-ratio: 4 / 3; } }
+.portal[data-mode="pinned"] .portal__window .dash-body { aspect-ratio: var(--portal-ratio); }
+.portal[data-mode="pinned"] .portal__head { position: absolute; inset: 0; }
+.portal[data-mode="pinned"] .portal__head-frame { height: 100%; }
+.portal[data-mode="pinned"] .portal__head-grid {
+  padding-top: calc(var(--header-min-h-lg) + clamp(1rem, 4svh, 3rem)); padding-bottom: 0;
+}
+.portal[data-mode="pinned"] .portal__eyebrow { margin-bottom: clamp(1rem, 3svh, 2.5rem); }
+@media (max-width: 1023px) {
+  /* Narrower stage: keep the header short so the card below it has room. */
+  .portal[data-mode="pinned"] .portal__headline { max-width: none; }
+  .portal[data-mode="pinned"] .portal__lede { margin-top: 1rem; }
+}
+.portal[data-mode="pinned"] .portal__edge {
+  display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: color-mix(in srgb, var(--foreground) 26%, transparent);
+}
+.portal[data-mode="pinned"] .portal__frame { position: absolute; inset: 0; z-index: 2; }
+.portal[data-mode="pinned"] .portal__inner { align-self: stretch; }
+/* Scenes sit above the rail, so a rising window passes in front of it; the
+   scene boxes themselves let clicks through to the rail. */
+.portal[data-mode="pinned"] .portal__scenes {
+  position: absolute; inset: 0; z-index: 1; display: block; max-width: none; padding: 0; pointer-events: none;
+}
+.portal[data-mode="pinned"] .portal__stack { pointer-events: auto; }
+.portal[data-mode="pinned"] .portal__scene {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; justify-items: center; grid-template-columns: minmax(0, 1fr);
+  padding: calc(var(--header-min-h-lg) + 1.25rem) var(--space-gutter-md) 6rem;
+}
+/* One centered stack: window above caption, so the dashboard sits on the stage midline. */
+.portal[data-mode="pinned"] .portal__stack {
+  width: min(100%, 56rem, max(20rem, calc((100svh - 25rem) * var(--portal-ratio))));
+  justify-items: center;
+  text-align: center;
+}
+.portal[data-mode="pinned"] .portal__window { width: 100%; }
+.portal[data-mode="pinned"] .portal__caption {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+.portal[data-mode="pinned"] .portal__title { justify-content: center; }
+.portal[data-mode="pinned"] .portal__pitch { justify-items: center; max-width: 28rem; }
+.portal[data-mode="pinned"] .portal__link { margin-inline: auto; }
+.portal[data-mode="pinned"] .portal__rail {
+  position: absolute; inset: auto 0 1.5rem 0;
+  display: flex; justify-content: center; gap: 1.5rem; padding-inline: var(--space-gutter-md);
+}
+.portal__rail-item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 0.625rem;
+  width: 10.5rem; padding: 0.25rem 0; text-align: left; cursor: pointer;
+  color: var(--portal-ink-soft); transition: color 0.2s ease;
+}
+.portal__rail-item:hover, .portal__rail-item[aria-current="true"] { color: var(--portal-ink); }
+.portal__rail-item:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-control); }
+.portal__rail-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--signal); }
+.portal__rail-name { overflow: hidden; font-size: 0.9375rem; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+.portal__rail-track {
+  position: relative; display: block; grid-column: 1 / -1; height: 2px; margin-top: 0.625rem; overflow: hidden;
+  border-radius: 999px; background: color-mix(in srgb, var(--portal-ink) 12%, transparent);
+}
+.portal__rail-fill { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left; background: var(--signal); }
+
+/* will-change only while the stage is pinned, and only on what is moving. */
+.portal[data-clipping] .portal__frame { will-change: clip-path; }
+/* The face gets its own layer while the clip moves, so the clip is applied to a
+   cached picture instead of repainting everything inside the frame each frame. */
+.portal[data-clipping] [data-cinematic-face] { will-change: transform; }
+.portal[data-active] .portal__bg,
+.portal[data-active] .portal__scene[data-live] { will-change: transform, opacity; }
+
+

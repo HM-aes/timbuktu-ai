@@ -26,7 +26,9 @@ export default function Header() {
           : "border-b border-[var(--line)]/40 bg-background/50",
       )}
     >
-      <Navbar />
+      <div data-intro-nav-shell>
+        <Navbar />
+      </div>
     </header>
   );
 }

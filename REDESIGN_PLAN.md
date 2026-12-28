@@ -1,4 +1,4 @@
-# Timbuktu AI Solutions — Landing page redesign plan
+# Intel AI — Landing page redesign plan
 
 Single job of the page: turn a qualified visitor (founder/CTO adding AI, or a
 regulated team handling sensitive data) into a booked call. The one idea every

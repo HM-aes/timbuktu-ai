@@ -6,8 +6,8 @@ import { useReducedMotionSafe, INSTANT } from "@/lib/use-reduced-motion";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * FooterWordmark — the closing shot. TIMBUKTU stands as a silhouette against
- * a low amber horizon; on first view the light rises and the letters settle
+ * FooterWordmark — the closing shot. INTEL AI stands as a silhouette against
+ * a low horizon; on first view the light rises and the letters settle
  * up out of the card's bottom edge. Starts visible (dimmed, lowered) so it
  * never reads as missing, and reduced motion snaps straight to the end frame.
  */
@@ -31,7 +31,7 @@ export default function FooterWordmark() {
         viewport={viewport}
         transition={reduced ? INSTANT : { duration: 1.8, delay: 0.08, ease }}
       >
-        Timbuktu
+        Intel AI
       </motion.p>
     </div>
   );

@@ -8,7 +8,7 @@ const FACTS = [
   "Architecture, code and deployment by the same person — no handoff between the call and the build.",
   "Django, Pydantic, Qdrant and scikit-learn in production; hosted inside hard boundaries or fully air-gapped.",
   "Every system reviewed against the OWASP Top 10 for LLM applications before it is built.",
-  "KVK-registered in the Netherlands, operating from Porto.",
+  "Operating from Porto — open to AI Security Engineer roles and technical collaborations.",
 ];
 
 /**
@@ -35,7 +35,7 @@ export default function Founder() {
               One specialist, from <span className="accent">architecture to production.</span>
             </h2>
             <p className="lede mt-6 max-w-[36rem]">
-              {FOUNDER.name} designs and builds every system Timbuktu AI ships: the retrieval pipeline, the
+              {FOUNDER.name} designs and builds every system in Intel AI: the retrieval pipeline, the
               access control, the deployment and the security review. The person on the first call is the
               person who writes the code.
             </p>

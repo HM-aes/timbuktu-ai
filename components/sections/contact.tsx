@@ -29,7 +29,7 @@ export default function Contact() {
               Book a call
               <ArrowRight size={16} data-arrow />
             </CtaButton>
-            <CtaButton href={mailto("Timbuktu AI Solutions — enquiry")}>
+            <CtaButton href={mailto("Intel AI — enquiry")}>
               Email us directly
             </CtaButton>
           </div>

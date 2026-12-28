@@ -2,21 +2,7 @@ import Section, { SectionHead } from "@/components/layout/section";
 import ScrollReveal from "@/components/scroll-reveal";
 import Panel from "@/components/panel";
 import BoundaryDiagram from "@/components/diagrams/boundary";
-
-const POINTS = [
-  {
-    title: "Secure by design",
-    body: "The boundaries are drawn before the first line of code — where they still shape how data moves — not audited in afterward.",
-  },
-  {
-    title: "Your data stays yours",
-    body: "Hosted with hard boundaries, or fully air-gapped on your own hardware. It never leaves your control.",
-  },
-  {
-    title: "Built to be understood",
-    body: "Every system explained in the language of the people who approve it, not only the engineers who build it.",
-  },
-];
+import { PRINCIPLES } from "@/lib/approach";
 
 export default function Philosophy() {
   return (
@@ -58,13 +44,13 @@ export default function Philosophy() {
               where data moves, where it rests, and who can reach it.
             </p>
             <p className="mt-4 max-w-[36rem] text-[15.5px] leading-[1.65] text-foreground/90">
-              That is how Timbuktu AI Solutions builds. Every system keeps your
+              That is how Intel AI builds. Every system keeps your
               data under your control: hosted inside hard boundaries, or fully
               air-gapped on your own infrastructure when the work demands it. No
               data sold, no data shared, nothing to explain to a board later.
             </p>
           </div>
-          {POINTS.map((p) => (
+          {PRINCIPLES.map((p) => (
             <div key={p.title} className="cell border-r-0 py-6 last:border-b-0 lg:py-7">
               <h3 className="cell-title text-foreground">{p.title}</h3>
               <p className="cell-body mt-2">{p.body}</p>

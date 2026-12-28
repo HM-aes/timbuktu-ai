@@ -103,7 +103,7 @@ export const PRODUCTS: ProductDefinition[] = [
     },
     security: {
       summary:
-        "The same four layers every Timbuktu AI system runs inside, read for a compliance analyzer: the people who may see a client's findings, a model that cannot be steered by the policies it reads, evidence that stays traceable, and a deployment an auditor can inspect.",
+        "The same four layers every Intel AI system runs inside, read for a compliance analyzer: the people who may see a client's findings, a model that cannot be steered by the policies it reads, evidence that stays traceable, and a deployment an auditor can inspect.",
       layers: [
         {
           layer: "Application",
@@ -349,3 +349,163 @@ export function getProduct(slug: ProductSlug): ProductDefinition {
 export function productHref(slug: ProductSlug): string {
   return PRODUCT_ROUTES[slug];
 }
+
+/** Portfolio dashboard catalog. Edit product copy here. */
+export type PortfolioStatus = "live" | "beta" | "coming-soon";
+
+export type PortfolioIcon =
+  | "shield-check"
+  | "file-search"
+  | "scale"
+  | "radar"
+  | "fuel"
+  | "activity";
+
+export type PortfolioFamily = "rag" | "osint" | "ops" | "intel";
+
+export type PortfolioLinks = {
+  demo: string;
+  caseStudy: string;
+  github: string;
+};
+
+export type PortfolioProduct = {
+  id: string;
+  name: string;
+  tagline: string;
+  category: string;
+  family: PortfolioFamily;
+  /** Production SaaS, counted separately from other live products. */
+  saas: boolean;
+  status: PortfolioStatus;
+  stack: string[];
+  features: string[];
+  links: PortfolioLinks;
+  icon: PortfolioIcon;
+};
+
+/** Empty string hides the matching button. Replace TODO links when they exist. */
+const TODO = "";
+
+export const CV_URL = ""; // TODO: CV file or hosted link
+
+export const PORTFOLIO_PRODUCTS: PortfolioProduct[] = [
+  {
+    id: "nis2-analyzer",
+    name: "NIS2 Analyzer",
+    tagline: "Production Django compliance-audit SaaS with RAG agents. SaaS and air-gapped tiers.",
+    category: "Compliance",
+    family: "rag",
+    saas: true,
+    status: "live",
+    stack: ["Django", "Pydantic", "Qdrant", "Next.js"],
+    features: [
+      "Maps uploaded policies against the NIS2 directive and lists every gap.",
+      "RAG agents cite the source passage behind each finding.",
+      "SaaS in the EU, or a fully air-gapped run on your own hardware.",
+      "Evidence pack you can hand a board or an auditor.",
+    ],
+    links: { demo: TODO, caseStudy: TODO, github: TODO },
+    icon: "shield-check",
+  },
+  {
+    id: "docsense",
+    name: "DocSense",
+    tagline: "RAG document dashboard. Ask your files a question and get a sourced answer.",
+    category: "Knowledge",
+    family: "rag",
+    saas: false,
+    status: "beta",
+    stack: ["Django", "Qdrant", "Next.js"],
+    features: [
+      "Plain-language answers from PDFs, contracts, and reports.",
+      "Every answer cites the exact passage it came from.",
+      "Indexing and inference stay in your tenant or on your hardware.",
+      "Documents are read as evidence, never treated as instructions.",
+    ],
+    links: { demo: TODO, caseStudy: TODO, github: TODO },
+    icon: "file-search",
+  },
+  {
+    id: "lex-legal",
+    name: "Lex Legal",
+    tagline: "Legal app for law firms. Seniors grant juniors access to specific files, not the whole matter.",
+    category: "Legal",
+    family: "rag",
+    saas: false,
+    status: "beta",
+    stack: ["Django", "Qdrant", "Next.js"],
+    features: [
+      "Grant, restrict, and revoke access per file and per person.",
+      "Retrieval cannot show a document the person was not granted.",
+      "A standing record of who could open what, and when.",
+      "Hosted, or air-gapped when client files cannot leave the firm.",
+    ],
+    links: { demo: TODO, caseStudy: TODO, github: TODO },
+    icon: "scale",
+  },
+  {
+    id: "sahel-sentinel",
+    name: "Sahel Sentinel",
+    tagline: "Birds Eye View. OSINT for West Africa: conflict, fire, aviation, and agriculture in one picture.",
+    category: "OSINT",
+    family: "osint",
+    saas: false,
+    status: "beta",
+    stack: ["Python", "Next.js"],
+    features: [
+      "Aggregates conflict, fire, aviation, and agricultural signals.",
+      "Built for analysts watching the Sahel, not a generic news feed.",
+      "One map of sources instead of a dozen tabs.",
+      "Still in beta. Coverage and refresh cadence are tightening.",
+    ],
+    links: { demo: TODO, caseStudy: TODO, github: TODO },
+    icon: "radar",
+  },
+  {
+    id: "tankslim",
+    name: "TankSlim",
+    tagline: "Break-even calculator for refuelling across the border, for drivers in NL, BE, and DE.",
+    category: "Operations",
+    family: "ops",
+    saas: false,
+    status: "live",
+    stack: ["Next.js"],
+    features: [
+      "Compares the cost of filling up on either side of the border.",
+      "Built for drivers running NL, BE, and DE routes.",
+      "Shows the break-even point instead of a raw price list.",
+      "A small operational tool, not a document system.",
+    ],
+    links: { demo: TODO, caseStudy: TODO, github: TODO },
+    icon: "fuel",
+  },
+  {
+    id: "ai-cyber-intel",
+    name: "AI & Cyber Intel Dashboard",
+    tagline: "News and education on AI and cyber security: CVEs, GitHub, OWASP, and MITRE ATLAS.",
+    category: "Intelligence",
+    family: "intel",
+    saas: false,
+    status: "coming-soon",
+    stack: ["Next.js"],
+    features: [
+      "One feed for GitHub trending, Hacker News, OWASP, and cyber news.",
+      "Aimed at staying current without a pile of tabs.",
+      "Private for now. Not a public product yet.",
+    ],
+    links: { demo: TODO, caseStudy: TODO, github: TODO },
+    icon: "activity",
+  },
+];
+
+export function getPortfolioProduct(id: string): PortfolioProduct | undefined {
+  return PORTFOLIO_PRODUCTS.find((product) => product.id === id);
+}
+
+export const PORTFOLIO_STATS = {
+  products: PORTFOLIO_PRODUCTS.length,
+  rag: PORTFOLIO_PRODUCTS.filter((product) => product.family === "rag").length,
+  productionSaas: PORTFOLIO_PRODUCTS.filter((product) => product.saas && product.status === "live").length,
+  stack: "Django · Next.js · Qdrant",
+} as const;

@@ -37,29 +37,33 @@
   --input:               oklch(0.20 0.010 262);
   --ring:                oklch(0.7819 0.1585 72.33);  /* amber focus ring */
 
-  /* ── Interactive ── */
-  --default:             oklch(27.4% 0.006 286.033);  /* ~#252529 — chip/badge default */
+  /* ── Interactive (calm graphite surfaces — no purple/teal bleed) ── */
+  --default:             oklch(0.24 0.010 262);
   --default-foreground:  var(--snow);
   --primary:             var(--snow);
-  --primary-foreground:  oklch(12% 0.005 285.823);
-  --secondary:           oklch(0.257 0.0037 286.14);
+  --primary-foreground:  oklch(0.145 0.010 262);
+  --secondary:           oklch(0.23 0.010 262);
   --secondary-foreground:var(--snow);
-  --accent:              oklch(0.257 0.0037 286.14);
+  --accent:              oklch(0.24 0.010 262);
   --accent-foreground:   var(--snow);
-  --popover:             oklch(0.2103 0.0059 285.89);
+  --popover:             oklch(0.19 0.010 262);
   --popover-foreground:  var(--snow);
   --destructive:         oklch(0.594 0.1967 24.63);
 
-  /* ── Signature Accents & Meaning Tokens (OKLCH) ── */
-  --accent:              oklch(0.58 0.19 265);
-  --accent-hover:        oklch(0.64 0.19 265);
-  --accent-soft:         oklch(0.30 0.08 265);
-  --secondary:           oklch(0.72 0.13 195);        /* Teal — AI reasoning moments ONLY */
+  /* ── Sidebar tokens aligned to vault graphite ── */
+  --sidebar:                    oklch(0.13 0.010 262);
+  --sidebar-foreground:         var(--snow);
+  --sidebar-primary:            var(--signal);
+  --sidebar-primary-foreground: oklch(0.145 0.010 262);
+  --sidebar-accent:             oklch(0.21 0.010 262);
+  --sidebar-accent-foreground:  var(--snow);
+  --sidebar-border:             oklch(0.27 0.010 262);
+  --sidebar-ring:               var(--signal-soft);
 
-  /* ── Severity (disciplined regulatory meaning) ── */
-  --danger:              oklch(0.58 0.20 25);         /* CRITICAL findings / €10M fines */
-  --warning:             oklch(0.75 0.14 75);         /* medium gaps / IMPORTANT tier */
-  --success:             oklch(0.70 0.13 155);        /* compliant / resolved */
+  /* ── Severity (disciplined security meaning) ── */
+  --danger:              oklch(0.62 0.20 25);         /* CRITICAL findings / blocked payloads */
+  --warning:             oklch(0.75 0.14 75);         /* medium gaps / elevated watch */
+  --success:             oklch(0.70 0.13 155);        /* healthy / verified */
 
   --signal:              var(--amber-500);
   --signal-soft:         var(--amber-400);
@@ -83,5 +87,5 @@
   --sev-ok:              oklch(0.7329 0.1935 150.81);
 
   /* ── Radius ── */
-  --radius:              0.75rem;
+  --radius:              1.25rem;
 }

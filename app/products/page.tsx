@@ -5,7 +5,7 @@ import Section, { SectionHead } from "@/components/layout/section";
 import { PRODUCTS, productHref } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Products — secure AI systems in production | Timbuktu AI",
+  title: "Products — secure AI systems in production | Intel AI",
   description:
     "NIS2 Analyzer, Lex Legal, DocSense and TankSlim — systems that close specific security and compliance gaps, hosted or air-gapped.",
 };

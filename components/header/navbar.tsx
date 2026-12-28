@@ -13,8 +13,6 @@ import { useReducedMotionSafe, INSTANT } from "@/lib/use-reduced-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const NAV_AFTER_HOME = MAIN_NAV.filter((item) => item.label !== "Home");
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -41,21 +39,15 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.div
-        className="frame"
-        initial={reduced ? false : { opacity: 0, y: -18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduced ? INSTANT : { duration: 1.7, ease: [0.16, 1, 0.3, 1] }}
-      >
+      <div className="frame">
         <div className="gutter header-bar">
           <div className="header-zone-start">
             <BrandMark href={HOME_URL} variant="header" className="min-w-0 max-w-full" />
           </div>
 
           <nav aria-label="Primary" className="header-zone-center max-md:hidden">
-            <HeaderNavLink href={HOME_URL}>Home</HeaderNavLink>
             <ProductsNavDesktop />
-            {NAV_AFTER_HOME.map((item) => (
+            {MAIN_NAV.map((item) => (
               <HeaderNavLink key={item.href} href={item.href}>
                 {item.label}
               </HeaderNavLink>
@@ -65,7 +57,7 @@ export default function Navbar() {
           <div className="header-zone-end">
             <ThemeToggle />
             <CtaButton href={BOOKING_URL} size="sm" tone="solid" className="hidden min-[960px]:inline-flex">
-              Book a call
+              Get a demo
             </CtaButton>
             <button
               type="button"
@@ -79,7 +71,7 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       <AnimatePresence>
         {open && (
@@ -94,21 +86,12 @@ export default function Navbar() {
           >
             <nav aria-label="Primary" className="frame border-0">
               <ul className="gutter flex flex-col py-4">
-                <li className="border-b border-[var(--line)]">
-                  <HeaderNavLink
-                    href={HOME_URL}
-                    onClick={closeMobile}
-                    className="flex min-h-14 items-center text-[1rem]"
-                  >
-                    Home
-                  </HeaderNavLink>
-                </li>
                 <ProductsNavMobile
                   open={productsOpen}
                   onToggle={() => setProductsOpen((v) => !v)}
                   onNavigate={closeMobile}
                 />
-                {NAV_AFTER_HOME.map((item) => (
+                {MAIN_NAV.map((item) => (
                   <li key={item.href} className="border-b border-[var(--line)] last:border-b-0">
                     <HeaderNavLink
                       href={item.href}
@@ -121,7 +104,7 @@ export default function Navbar() {
                 ))}
                 <li className="pt-6 pb-2">
                   <CtaButton href={BOOKING_URL} onClick={closeMobile} tone="solid" className="w-full">
-                    Book a call
+                    Get a demo
                   </CtaButton>
                 </li>
               </ul>

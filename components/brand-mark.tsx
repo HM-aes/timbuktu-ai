@@ -1,6 +1,6 @@
 import Link from "next/link";
-import TimbuktuMark from "@/components/brand/timbuktu-mark";
-import TimbuktuWordmark from "@/components/brand/timbuktu-wordmark";
+import { IntelMark } from "@/components/brand/intel-mark";
+import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export default function BrandMark({
@@ -19,18 +19,28 @@ export default function BrandMark({
   return (
     <Link
       href={href}
-      aria-label="Timbuktu AI home"
+      aria-label={`${SITE_NAME} home`}
       className={cn(
-        "brand-lockup-link group/brand rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "inline-flex items-center gap-2.5 rounded-lg text-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
     >
-      <TimbuktuMark className={variant === "header" ? "brand-mark-glyph--header" : "brand-mark-glyph--footer"} />
-      <TimbuktuWordmark
-        variant={variant}
-        showProvenance={provenance}
-        animate={variant === "header"}
-      />
+      <IntelMark className={variant === "header" ? "size-7" : "size-8"} />
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "font-medium tracking-[-0.02em] text-foreground",
+            variant === "header" ? "text-[0.95rem]" : "text-[1.05rem]",
+          )}
+        >
+          {SITE_NAME}
+        </span>
+        {provenance ? (
+          <span className="mt-1 font-mono text-[10px] tracking-[0.06em] text-muted-foreground">
+            Hassan Mohamed
+          </span>
+        ) : null}
+      </span>
     </Link>
   );
 }

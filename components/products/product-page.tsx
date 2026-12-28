@@ -8,6 +8,7 @@ import SecureRagShowcase from "@/components/sections/secure-rag-showcase";
 import FaqList from "@/components/faq-list";
 import { ProductDetailSection } from "@/components/products/product-detail-section";
 import ProductCta from "@/components/products/cta";
+import ProductApproach from "@/components/products/product-approach";
 
 function hasProductBody(product: ProductDefinition): boolean {
   return Boolean(product.risk && product.design);
@@ -16,7 +17,8 @@ function hasProductBody(product: ProductDefinition): boolean {
 /**
  * One product, in the order a buyer reads it: the promise, the problem, how
  * it works (with the interface), what you get, the security architecture for
- * this product, deployment, the questions everyone asks, and the call.
+ * this product, deployment, the approach behind it, the questions everyone
+ * asks, and the call.
  */
 export default function ProductPage({ product }: { product: ProductDefinition }) {
   if (!hasProductBody(product)) {
@@ -94,6 +96,8 @@ export default function ProductPage({ product }: { product: ProductDefinition })
           </ul>
         )}
       </ProductDetailSection>
+
+      <ProductApproach productName={product.name} />
 
       {product.faq.length > 0 && (
         <Section className="tone-base">
