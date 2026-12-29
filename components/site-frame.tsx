@@ -8,7 +8,7 @@ import SiteIntro from "@/components/site-intro";
 import Footer from "@/components/layout/footer";
 
 /**
- * The INTEL AI Command Center (`/`) owns its full-viewport three-column layout
+ * The NIA AI Command Center (`/`) owns its full-viewport three-column layout
  * without Lenis or marketing chrome. Secondary routes keep the existing chrome.
  */
 export default function SiteFrame({ children }: { children: ReactNode }) {

@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Github, Globe, Linkedin, X } from "lucide-react";
-import { PROJECTS_INDEX_URL } from "@/lib/projects";
 import { SKILLS, type SkillId } from "@/lib/skills";
 import { cn } from "@/lib/utils";
 import AttackMap from "@/components/command-center/attack-map";
 import NavSegments from "@/components/command-center/nav-segments";
+import TechText from "@/components/TechText";
 
 /** Left-column builds. Real tools link out; the rest are reserved slots. */
-const BUILDS: { name: string; tagline: string; href: string }[] = [
-  { name: "Pydantic AI", tagline: "Typed agents & structured output", href: "#" },
+const BUILDS: { name: string; tagline: string; href: string; logo?: string }[] = [
+  { name: "Pydantic AI", tagline: "Typed agents & structured output", href: "#", logo: "/logos/pydantic-ai.svg" },
   { name: "GitHub AI hack tools", tagline: "Offensive-security tooling", href: "#" },
 ];
 const BUILD_PLACEHOLDERS = 3;
@@ -51,7 +51,7 @@ function readClock(now: Date): ClockParts {
 }
 
 /**
- * INTEL AI Command Center — exact PRD structure with the atmospheric
+ * NIA AI Command Center — exact PRD structure with the atmospheric
  * nocturnal command-center aesthetic from Hassan's reference screenshots.
  *
  * Strict PRD compliance:
@@ -59,7 +59,7 @@ function readClock(now: Date): ClockParts {
  * - No disabled Customize button, no fake voice/chat box, no demo status toggles.
  * - Centre canvas showcases "My Projects" as a card grid, linking to /projects.
  * - Right-column 2-column Skills quick-access tiles + Briefs status below.
- * - Left-column Projects linking to the live Intel AI product pages.
+ * - Left-column Projects linking to the live Nia AI product pages.
  */
 export function IntelCommandCenter() {
   const [activeSkillId, setActiveSkillId] = useState<SkillId | null>(null);
@@ -126,6 +126,7 @@ export function IntelCommandCenter() {
           "--intel-accent": "#f5a524",
           "--intel-accent-bright": "#fbbf24",
           "--intel-critical": "#f0503c",
+          fontFamily: "var(--font-inter), system-ui, sans-serif",
         } as React.CSSProperties
       }
     >
@@ -139,30 +140,14 @@ export function IntelCommandCenter() {
         }}
       />
 
-      {/* Top HUD Bar — INTEL AI wordmark (once), centre segmented toggle, large live clock */}
-      <header className="relative z-20 flex shrink-0 items-center justify-between gap-4 px-5 pt-4 pb-3 sm:px-7 sm:pt-5">
-        {/* Left: Wordmark (shown once per PRD) */}
-        <div className="min-w-0">
-          <h1 className="text-lg font-medium tracking-[0.22em] sm:text-[1.25rem]">
-            <Link
-              href="/"
-              aria-label="Intel AI home"
-              className="rounded text-[var(--intel-text)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--intel-accent)]"
-            >
-              INTEL AI
-            </Link>
-          </h1>
-          <p className="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-[var(--intel-muted)] uppercase">
-            Data unavailable
-          </p>
-        </div>
-
-        {/* Centre: primary navigation — Intel AI | My Projects */}
-        <NavSegments className="hidden sm:inline-flex" />
+      {/* Top HUD Bar — centre segmented toggle, large live clock (wordmark sits above the map) */}
+      <header className="relative z-20 flex shrink-0 items-center justify-end gap-4 px-5 pt-4 pb-3 sm:px-7 sm:pt-5">
+        {/* Centre: primary navigation — Nia AI | My Projects (absolutely centred) */}
+        <NavSegments className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 sm:inline-flex" />
 
         {/* Right: date tag (top-left of clock) + large nocturnal digital clock with amber seconds */}
         <div className="flex shrink-0 flex-col items-end gap-1.5">
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--intel-accent)]/30 bg-[var(--intel-accent)]/[0.08] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] text-[var(--intel-accent-bright)] uppercase shadow-[0_0_18px_-6px_rgba(245,165,36,0.4)]">
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-[var(--intel-border)] bg-[var(--intel-surface)]/60 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] text-[var(--intel-text)] uppercase">
             <span className="size-1 rounded-full bg-[var(--intel-accent)]" aria-hidden />
             {clock.date}
           </span>
@@ -187,7 +172,7 @@ export function IntelCommandCenter() {
           aria-label="Builds"
           className="pointer-events-auto order-4 flex flex-col px-5 py-5 lg:order-1 lg:min-h-0 lg:overflow-y-auto lg:px-7 lg:py-6"
         >
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-4">
             {BUILDS.map((build) => (
               <li key={build.name}>
                 <a
@@ -195,18 +180,22 @@ export function IntelCommandCenter() {
                   {...(build.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="group flex min-h-[52px] items-start justify-between gap-3 rounded-xl border border-[var(--intel-border)] bg-[var(--intel-surface)]/40 px-3.5 py-3 transition-all duration-200 hover:-translate-y-px hover:border-[var(--intel-accent)]/55 hover:bg-[var(--intel-surface)] hover:shadow-[0_10px_26px_-16px_rgba(245,165,36,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--intel-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex min-h-[52px] items-center justify-between gap-3 rounded-xl border border-[var(--intel-border)] bg-[var(--intel-surface)]/40 px-3.5 py-3 transition-all duration-200 hover:-translate-y-px hover:border-[var(--intel-accent)]/55 hover:bg-[var(--intel-surface)] hover:shadow-[0_10px_26px_-16px_rgba(245,165,36,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--intel-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
-                  <span className="min-w-0 flex-1">
-                    <span className="text-[13.5px] font-medium text-[var(--intel-text)] transition-colors group-hover:text-[var(--intel-accent)]">
+                  {build.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={build.logo}
+                      alt={build.name}
+                      className="h-5 w-auto shrink-0 opacity-90 transition-opacity group-hover:opacity-100"
+                    />
+                  ) : (
+                    <span className="min-w-0 flex-1 text-[13.5px] font-medium text-[var(--intel-text)] transition-colors group-hover:text-[var(--intel-accent)]">
                       {build.name}
                     </span>
-                    <span className="mt-1 block text-xs leading-snug text-[var(--intel-muted)]">
-                      {build.tagline}
-                    </span>
-                  </span>
+                  )}
                   <ArrowUpRight
-                    className="mt-0.5 size-3.5 shrink-0 text-[var(--intel-muted)] opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--intel-accent)] group-hover:opacity-100 motion-reduce:transition-none"
+                    className="size-3.5 shrink-0 text-[var(--intel-muted)] opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--intel-accent)] group-hover:opacity-100 motion-reduce:transition-none"
                     aria-hidden
                   />
                 </a>
@@ -239,8 +228,29 @@ export function IntelCommandCenter() {
           </div>
         </aside>
 
-        {/* CENTRE COLUMN: Floating telemetry line + Projects / Brief / Floating Skill Card + 3 Counters */}
-        <main className="contents lg:order-2 lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:justify-between lg:px-4 lg:pt-2 lg:pb-6">
+        {/* CENTRE COLUMN: brand wordmark + live threat map + social links */}
+        <main className="contents lg:order-2 lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:px-4 lg:pt-3 lg:pb-6">
+          {/* Brand wordmark — interactive TechText, centred between the toggle and the map */}
+          <div className="order-first flex shrink-0 justify-center pt-1 pb-4 lg:pt-0 lg:pb-5">
+            <Link
+              href="/"
+              aria-label="Nia AI home"
+              className="block rounded text-[var(--intel-text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--intel-accent)]"
+            >
+              <div className="h-12 w-52 sm:h-16 sm:w-72">
+                <TechText
+                  text="Nia AI"
+                  accentColor="#f5a524"
+                  fontWeight={600}
+                  letterSpacing={-0.02}
+                  draggable={false}
+                  clickKick={false}
+                  style={{}}
+                />
+              </div>
+            </Link>
+          </div>
+
           <section
             aria-label={activeSkill ? `${activeSkill.name} results` : "Live threat map"}
             className="pointer-events-none order-1 relative flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-2xl lg:min-h-0 lg:bg-transparent"
@@ -249,7 +259,21 @@ export function IntelCommandCenter() {
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 z-0"
-              style={{ backgroundColor: "#0b0c0e" }}
+              style={{ backgroundColor: "#08080a" }}
+            />
+            {/* shadcn-style dot grid, faded toward the edges */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 z-0"
+              style={{
+                backgroundImage:
+                  "radial-gradient(rgba(237, 238, 241, 0.06) 1px, transparent 1px)",
+                backgroundSize: "22px 22px",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 85% 82% at 50% 48%, #000 35%, transparent 90%)",
+                maskImage:
+                  "radial-gradient(ellipse 85% 82% at 50% 48%, #000 35%, transparent 90%)",
+              }}
             />
             <div
               aria-hidden
@@ -263,44 +287,6 @@ export function IntelCommandCenter() {
             >
               <AttackMap />
             </div>
-
-            {/* Faint ambient telemetry line at top of centre */}
-            <div className="pointer-events-none relative z-10 mt-2 hidden items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-[var(--intel-muted)] uppercase lg:flex">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-[var(--intel-accent)]" aria-hidden />
-                Global Threat Map
-              </span>
-              <span className="text-[var(--intel-border-strong)]">·</span>
-              <span>Feeds Offline</span>
-              <span className="text-[var(--intel-border-strong)]">·</span>
-              <span>Next Run 05:00 UTC</span>
-            </div>
-
-            {/* Today's Brief readout floating cleanly over the threat map */}
-            {!activeSkill ? (
-              <div className="pointer-events-auto relative z-10 m-auto max-w-md px-6 py-8 text-center">
-                <p className="font-mono text-[10.5px] tracking-[0.22em] text-[var(--intel-accent)] uppercase">
-                  Today&apos;s brief
-                </p>
-                <h2 className="mt-2.5 text-2xl font-light tracking-[0.04em] text-[var(--intel-text)] sm:text-[2.1rem]">
-                  No brief yet
-                </h2>
-                <p className="mt-2.5 text-xs leading-relaxed text-[var(--intel-muted)] sm:text-[13px]">
-                  Waiting for the daily 05:00 UTC run to write{" "}
-                  <span className="font-mono text-[11px] text-[var(--intel-text)]">
-                    daily-report.json
-                  </span>
-                  . Open any skill on the right, or head to{" "}
-                  <Link
-                    href={PROJECTS_INDEX_URL}
-                    className="font-medium text-[var(--intel-accent)] underline-offset-4 hover:underline"
-                  >
-                    My Projects
-                  </Link>
-                  .
-                </p>
-              </div>
-            ) : null}
 
             {/* Floating Skill Results Card — mirrors the crisp bordered floating card in Screenshot #2 */}
             {activeSkill ? (
@@ -371,11 +357,24 @@ export function IntelCommandCenter() {
                 title={label}
                 className="group inline-flex items-center justify-center rounded-md p-1 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--intel-accent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <Icon
-                  className="size-[22px] shrink-0 text-[var(--intel-muted)] transition-colors duration-200 group-hover:text-[var(--social-color)]"
-                  style={{ ["--social-color" as string]: color }}
-                  aria-hidden
-                />
+                {label === "GitHub" ? (
+                  <span className="flex size-[26px] items-center justify-center rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.35)] transition-transform duration-200 group-hover:scale-105">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="size-[18px]"
+                      fill="#181717"
+                      aria-hidden
+                    >
+                      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.509 11.509 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                    </svg>
+                  </span>
+                ) : (
+                  <Icon
+                    className="size-[22px] shrink-0 text-[var(--intel-muted)] transition-colors duration-200 group-hover:text-[var(--social-color)]"
+                    style={{ ["--social-color" as string]: color }}
+                    aria-hidden
+                  />
+                )}
               </a>
             ))}
           </nav>

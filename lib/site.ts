@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Intel AI — site-wide config
+// Nia AI — site-wide config
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Brand name displayed across the site. */
-export const SITE_NAME = "Intel AI";
+export const SITE_NAME = "Nia AI";
 
 /**
  * Booking URL for every "Book a call" button. Set NEXT_PUBLIC_BOOKING_URL to a
@@ -12,7 +12,7 @@ export const SITE_NAME = "Intel AI";
  */
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL || "/contact#book";
 
-/** The engineer behind Intel AI. */
+/** The engineer behind Nia AI. */
 export const FOUNDER = {
   name: "Hassan Mohamed",
   role: "AI Security Engineer · RAG, Guardrails & OSINT",

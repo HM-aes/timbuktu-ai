@@ -87,7 +87,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
                     TA
                   </span>
                   <span className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-medium">Intel AI</span>
+                    <span className="truncate font-medium">Nia AI</span>
                     <span className="truncate text-xs">Portfolio</span>
                   </span>
                 </Link>
@@ -309,7 +309,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
                 </li>
                 <li>
                   <Link href="/legacy" className="hover:text-[var(--signal)]">
-                    Intel AI company site
+                    Nia AI company site
                   </Link>
                 </li>
                 {aboutLinks().map((link) => (

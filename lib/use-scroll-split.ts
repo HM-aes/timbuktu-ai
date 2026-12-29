@@ -11,7 +11,7 @@ export type ScrollSplitMode = "part" | "peel" | "fold";
  * useScrollSplit
  * --------------
  * Scrubbed scroll choreography for the hero copy, in the same language as the
- * Intel AI watermark parting. Any `[data-scroll-split="part|peel|fold"]`
+ * Nia AI watermark parting. Any `[data-scroll-split="part|peel|fold"]`
  * inside `scope` gets its brand letters, headline words, lede and CTAs split
  * and driven by scroll position. Lenis owns the scroll; ScrollTrigger only
  * listens (see LenisProvider). Waits for the first-visit intro to finish so

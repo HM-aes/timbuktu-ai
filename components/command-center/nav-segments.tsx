@@ -6,12 +6,12 @@ import { PROJECTS_INDEX_URL } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { label: "Intel AI", href: "/" },
+  { label: "Nia AI", href: "/" },
   { label: "My Projects", href: PROJECTS_INDEX_URL },
 ];
 
 /**
- * Primary navigation as a segmented control — Intel AI | My Projects —
+ * Primary navigation as a segmented control — Nia AI | My Projects —
  * styled like a theme switch. The segment for the current route is active.
  */
 export default function NavSegments({ className }: { className?: string }) {

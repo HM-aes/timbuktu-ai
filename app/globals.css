@@ -115,7 +115,7 @@ body {
   color: var(--foreground);
 }
 
-/* ── Brand: the Intel AI mark ─────────────────────────────────────────
+/* ── Brand: the Nia AI mark ─────────────────────────────────────────
    Aperture mark: neutral stroke on dark; the core is --signal. */
 :root,
 .light,
@@ -151,6 +151,21 @@ body {
    hairline rules, content laid out as grid cells that share those lines.
    Every value below is a shared token — sections do not invent their own. */
 :root {
+  /* ── Nia AI dashboard redesign tokens (PRD §2) ───────────────────── */
+  --bg-canvas:            #050507;               /* root viewport (pitch obsidian) */
+  --bg-surface:           #0a0a0e;               /* primary card surface */
+  --bg-surface-elevated:  #0e0e14;               /* nested items, hover, buttons */
+  --border-subtle:        #1c1c22;               /* default hairline borders */
+  --border-active:        rgba(255, 255, 255, 0.18); /* hover/focus card borders */
+  --accent-amber:         #f59e0b;               /* clock seconds, cron, warnings */
+  --accent-cyan:          #38bdf8;               /* radar glow, ⌘K border, APAC */
+  --accent-violet:        #a78bfa;               /* Pydantic AI, AI & LLM accent */
+  --accent-emerald:       #34d399;               /* live / online / cached active */
+  --accent-rose:          #fb7185;               /* cyber pulse / critical CVE */
+  --text-primary:         #f4f4f5;               /* headings, active labels */
+  --text-secondary:       #a1a1aa;               /* descriptions, body */
+  --text-muted:           #71717a;               /* metadata, mono micro-labels */
+
   /* Frame */
   --frame-max:              80rem;    /* 1280px — page column incl. rails */
   --line:                   color-mix(in srgb, var(--foreground) 10%, transparent);
@@ -487,7 +502,7 @@ body {
   .brand-lockup-link:focus-visible::after {
     opacity: 0.55;
   }
-  /* INTEL AI lockup — company mark (~36–44px tall in header) */
+  /* NIA AI lockup — company mark (~36–44px tall in header) */
   .brand-lockup {
     position: relative;
     z-index: 1;

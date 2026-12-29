@@ -29,7 +29,7 @@ export type Article = {
 };
 
 export const WRITING_INDEX_METADATA = {
-  title: "Writing — AI security and RAG, in plain language | Intel AI",
+  title: "Writing — AI security and RAG, in plain language | Nia AI",
   description:
     "Notes on securing RAG, agents and AI systems — the OWASP LLM risks and what they mean for the people who build and sign off on them.",
 };
@@ -86,7 +86,7 @@ export const ARTICLES: Article[] = [
     published: "2026-09-19",
     readMinutes: 6,
     metadata: {
-      title: "The OWASP Top 10 for LLMs, in plain business terms | Intel AI",
+      title: "The OWASP Top 10 for LLMs, in plain business terms | Nia AI",
       description:
         "What the ten OWASP LLM risks mean when it's your data and your board asking — and the questions to ask before you sign off.",
     },
@@ -144,7 +144,7 @@ export const ARTICLES: Article[] = [
     published: "2026-09-19",
     readMinutes: 5,
     metadata: {
-      title: "Why RAG quietly leaks your data | Intel AI",
+      title: "Why RAG quietly leaks your data | Nia AI",
       description:
         "Retrieval is where sensitive data escapes in production AI. Where the data goes, and where the boundary has to sit.",
     },
@@ -191,7 +191,7 @@ export const ARTICLES: Article[] = [
     published: "2026-09-19",
     readMinutes: 5,
     metadata: {
-      title: "Air-gapped or hosted: which does your data need? | Intel AI",
+      title: "Air-gapped or hosted: which does your data need? | Nia AI",
       description:
         "How to decide on purpose whether your AI system should run hosted or fully air-gapped.",
     },
@@ -229,7 +229,7 @@ export const ARTICLES: Article[] = [
     published: "2026-09-19",
     readMinutes: 4,
     metadata: {
-      title: "Prompt injection, without the jargon | Intel AI",
+      title: "Prompt injection, without the jargon | Nia AI",
       description:
         "What prompt injection is, why it works, and what actually stops it — explained for people who build and approve AI systems.",
     },
@@ -265,7 +265,7 @@ export const ARTICLES: Article[] = [
     published: "2026-09-19",
     readMinutes: 4,
     metadata: {
-      title: "Why matter-level access isn't confidentiality | Intel AI",
+      title: "Why matter-level access isn't confidentiality | Nia AI",
       description:
         "The permission model most firms rely on draws the line in the wrong place — and where confidentiality breaches happen.",
     },

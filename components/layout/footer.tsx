@@ -84,7 +84,7 @@ export default function Footer() {
           <FooterWordmark />
           <div className="footer-legal">
             <p>
-              © {new Date().getFullYear()} Intel AI · Hassan Mohamed · Built in Porto
+              © {new Date().getFullYear()} Nia AI · Hassan Mohamed · Built in Porto
             </p>
             <div className="flex items-center gap-5">
               <p>Your data stays yours.</p>

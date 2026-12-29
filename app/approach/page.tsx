@@ -7,9 +7,9 @@ import Process from "@/components/sections/process";
 import Contact from "@/components/sections/contact";
 
 export const metadata: Metadata = {
-  title: "Approach — how we design and build secure AI | Intel AI",
+  title: "Approach — how we design and build secure AI | Nia AI",
   description:
-    "Engineering philosophy, OWASP LLM review, Python stack choices, and agent security controls — how Intel AI systems are architected before the first commit.",
+    "Engineering philosophy, OWASP LLM review, Python stack choices, and agent security controls — how Nia AI systems are architected before the first commit.",
 };
 
 export default function ApproachPage() {

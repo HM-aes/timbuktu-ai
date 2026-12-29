@@ -5,7 +5,7 @@ import { PROJECTS } from "@/lib/projects";
 import NavSegments from "@/components/command-center/nav-segments";
 
 export const metadata: Metadata = {
-  title: "My Projects — Intel AI",
+  title: "My Projects — Nia AI",
   description:
     "The systems I've built and shipped: NIS2 Analyzer, Lex Legal, DocSense and TankSlim — secure AI in production, hosted or air-gapped.",
 };

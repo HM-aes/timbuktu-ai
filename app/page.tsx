@@ -1,5 +1,5 @@
-import { IntelCommandCenter } from "@/components/command-center/intel-command-center";
+import NiaDashboard from "@/components/dashboard/NiaDashboard";
 
 export default function Page() {
-  return <IntelCommandCenter />;
+  return <NiaDashboard />;
 }

@@ -24,11 +24,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "INTEL AI",
+  title: "NIA AI",
   description:
     "Personal command center for AI, cyber security, and open-source news. Daily brief and one-click source skills.",
   openGraph: {
-    title: "INTEL AI",
+    title: "NIA AI",
     description:
       "Personal command center for AI, cyber security, and open-source news.",
   },

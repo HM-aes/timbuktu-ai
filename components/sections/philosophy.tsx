@@ -44,7 +44,7 @@ export default function Philosophy() {
               where data moves, where it rests, and who can reach it.
             </p>
             <p className="mt-4 max-w-[36rem] text-[15.5px] leading-[1.65] text-foreground/90">
-              That is how Intel AI builds. Every system keeps your
+              That is how Nia AI builds. Every system keeps your
               data under your control: hosted inside hard boundaries, or fully
               air-gapped on your own infrastructure when the work demands it. No
               data sold, no data shared, nothing to explain to a board later.

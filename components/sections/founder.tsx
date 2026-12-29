@@ -35,7 +35,7 @@ export default function Founder() {
               One specialist, from <span className="accent">architecture to production.</span>
             </h2>
             <p className="lede mt-6 max-w-[36rem]">
-              {FOUNDER.name} designs and builds every system in Intel AI: the retrieval pipeline, the
+              {FOUNDER.name} designs and builds every system in Nia AI: the retrieval pipeline, the
               access control, the deployment and the security review. The person on the first call is the
               person who writes the code.
             </p>

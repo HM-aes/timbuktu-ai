@@ -1,6 +1,6 @@
 /**
  * Projects shown in the command center (left column + centre grid) and on the
- * dedicated /projects page. `href` opens the live Intel AI product page.
+ * dedicated /projects page. `href` opens the live Nia AI product page.
  */
 export type ProjectItem = {
   id: string;

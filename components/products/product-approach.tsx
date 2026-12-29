@@ -14,7 +14,7 @@ export default function ProductApproach({ productName }: { productName: string }
       <div className="gutter section-block pb-10 pt-0 md:pb-12">
         <h2 className="title max-w-[24ch] text-foreground">Our approach</h2>
         <p className="cell-body mt-6 max-w-[42rem] text-[15px] leading-relaxed sm:text-base">
-          {productName} is built the way every Intel AI system is: the boundaries are decided at
+          {productName} is built the way every Nia AI system is: the boundaries are decided at
           architecture time, not audited in afterward.
         </p>
       </div>

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Intel AI geometric emblem — a precision aperture / crosshair enclosing
+ * Nia AI geometric emblem — a precision aperture / crosshair enclosing
  * a warm amber core. Designed to stay razor-sharp from 16px favicon scale
  * up to hero lockups.
  */

@@ -103,7 +103,7 @@ export const PRODUCTS: ProductDefinition[] = [
     },
     security: {
       summary:
-        "The same four layers every Intel AI system runs inside, read for a compliance analyzer: the people who may see a client's findings, a model that cannot be steered by the policies it reads, evidence that stays traceable, and a deployment an auditor can inspect.",
+        "The same four layers every Nia AI system runs inside, read for a compliance analyzer: the people who may see a client's findings, a model that cannot be steered by the policies it reads, evidence that stays traceable, and a deployment an auditor can inspect.",
       layers: [
         {
           layer: "Application",
