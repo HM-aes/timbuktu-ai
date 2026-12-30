@@ -50,6 +50,16 @@ export const RADAR_NODES: RadarNode[] = [
   { id: "sin", label: "SINGAPORE", lat: 1.35, lng: 103.82, region: "APAC", accent: "cyan", feeds: ["github", "owasp"] },
   { id: "tyo", label: "TOKYO", lat: 35.68, lng: 139.69, region: "APAC", accent: "cyan", feeds: ["ai-llm", "drones"] },
   { id: "syd", label: "SYDNEY", lat: -33.87, lng: 151.21, region: "APAC", accent: "cyan", feeds: ["hacker-news"] },
+  // Africa
+  { id: "mgq", label: "MOGADISHU", lat: 2.04, lng: 45.34, region: "EMEA", accent: "rose", feeds: ["cyber-pulse", "drones"], anchor: "start", dx: 10, dy: 4 },
+  { id: "bko", label: "BAMAKO", lat: 12.64, lng: -8.0, region: "EMEA", accent: "amber", feeds: ["drones", "cyber-pulse"], anchor: "end", dx: -10, dy: -4 },
+  { id: "oua", label: "OUAGADOUGOU", lat: 12.37, lng: -1.53, region: "EMEA", accent: "cyan", feeds: ["drones"], anchor: "start", dx: 10, dy: 16 },
+  { id: "nim", label: "NIAMEY", lat: 13.51, lng: 2.11, region: "EMEA", accent: "emerald", feeds: ["drones", "cyber-pulse"], anchor: "start", dx: 10, dy: -6 },
+  { id: "jnb", label: "JOHANNESBURG", lat: -26.2, lng: 28.04, region: "EMEA", accent: "violet", feeds: ["github", "cyber-pulse"], anchor: "start", dx: 10, dy: 6 },
+  // South America + Caribbean
+  { id: "bue", label: "BUENOS AIRES", lat: -34.6, lng: -58.38, region: "AMER", accent: "cyan", feeds: ["hacker-news"], anchor: "start", dx: 10, dy: 6 },
+  { id: "scl", label: "SANTIAGO", lat: -33.45, lng: -70.67, region: "AMER", accent: "amber", feeds: ["github"], anchor: "end", dx: -10, dy: -4 },
+  { id: "hav", label: "HAVANA", lat: 23.11, lng: -82.37, region: "AMER", accent: "rose", feeds: ["cyber-pulse"], anchor: "end", dx: -10, dy: -6 },
 ];
 
 /** Hub-and-spoke arcs (London hub) plus a couple of cross links. */
@@ -63,6 +73,19 @@ export const RADAR_ARCS: { from: string; to: string; accent: AccentToken }[] = [
   { from: "lon", to: "tyo", accent: "cyan" },
   { from: "nyc", to: "sao", accent: "emerald" },
   { from: "sin", to: "syd", accent: "cyan" },
+  // Africa + South America + Caribbean attack routes
+  { from: "mos", to: "mgq", accent: "rose" },
+  { from: "lon", to: "bko", accent: "amber" },
+  { from: "fra", to: "oua", accent: "cyan" },
+  { from: "mos", to: "nim", accent: "rose" },
+  { from: "dxb", to: "jnb", accent: "violet" },
+  { from: "bko", to: "mgq", accent: "amber" },
+  { from: "nyc", to: "hav", accent: "rose" },
+  { from: "sfo", to: "bue", accent: "cyan" },
+  { from: "sao", to: "scl", accent: "amber" },
+  { from: "hav", to: "sao", accent: "rose" },
+  { from: "sin", to: "mgq", accent: "cyan" },
+  { from: "jnb", to: "sao", accent: "violet" },
 ];
 
 /* 800×400 viewBox equirectangular projection — matches the dotted-map backdrop

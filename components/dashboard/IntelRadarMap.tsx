@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import DottedMap from "dotted-map";
-import { gsap, useGSAP } from "@/lib/gsap";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 import {
   ACCENT_VAR,
@@ -32,7 +31,6 @@ function arcPath(from: RadarNode, to: RadarNode) {
 
 export default function IntelRadarMap() {
   const reduced = useReducedMotionSafe();
-  const scopeRef = useRef<SVGSVGElement>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
   const activeNode = selected ? NODE_BY_ID.get(selected) ?? null : null;
@@ -49,48 +47,14 @@ export default function IntelRadarMap() {
     });
   }, []);
 
-  useGSAP(
-    () => {
-      if (reduced) return;
-      // Traveling pulse along each arc (strokeDashoffset only — PRD §3 GSAP lane).
-      const pulses = gsap.utils.toArray<SVGPathElement>("[data-arc-pulse]");
-      pulses.forEach((path, i) => {
-        const len = path.getTotalLength();
-        path.style.strokeDasharray = `10 ${len}`;
-        gsap.fromTo(
-          path,
-          { strokeDashoffset: len },
-          {
-            strokeDashoffset: -len * 0.04,
-            duration: 2.6,
-            ease: "power1.inOut",
-            repeat: -1,
-            delay: i * 0.3,
-            repeatDelay: 0.6,
-          },
-        );
-      });
-      // Hub radar ring breathes.
-      gsap.to("[data-hub-ring]", {
-        scale: 2.4,
-        opacity: 0,
-        transformOrigin: "center",
-        duration: 2.4,
-        ease: "power1.out",
-        repeat: -1,
-      });
-    },
-    { scope: scopeRef, dependencies: [reduced] },
-  );
-
   return (
     <section
       aria-label="Global intel radar"
       className="relative flex h-full min-h-0 flex-col"
     >
       {/* Centre wordmark */}
-      <div className="flex shrink-0 items-center justify-center pt-1 pb-2 text-center">
-        <p className="text-[1.75rem] font-bold tracking-tight text-[var(--text-primary)]">
+      <div className="flex shrink-0 items-center justify-center pb-1 text-center">
+        <p className="text-[1.5rem] font-bold tracking-tight text-[var(--text-primary)]">
           Nia AI
         </p>
       </div>
@@ -119,32 +83,86 @@ export default function IntelRadarMap() {
           />
 
           <svg
-            ref={scopeRef}
             viewBox={`0 0 ${VW} ${VH}`}
             preserveAspectRatio="xMidYMid meet"
             className="absolute inset-0 h-full w-full"
             role="group"
             aria-label="Intel node map"
           >
-          {/* Arcs */}
+          {/* Live attack beams — a bright comet head with a fading tail
+              travels source → target, then an impact pulse fires. Pure SMIL
+              so it is SSR-safe and self-looping; static arcs under reduced
+              motion. */}
           {RADAR_ARCS.map((arc, i) => {
             const from = NODE_BY_ID.get(arc.from);
             const to = NODE_BY_ID.get(arc.to);
             if (!from || !to) return null;
             const d = arcPath(from, to);
+            const b = projectNode(to.lat, to.lng);
             const color = ACCENT_VAR[arc.accent];
+            const id = `beam-${i}`;
+            const dur = 1.5 + (i % 5) * 0.22;
+            const delay = (i * 0.43) % 3.4;
             return (
               <g key={`${arc.from}-${arc.to}-${i}`}>
-                <path d={d} fill="none" stroke={color} strokeOpacity={0.16} strokeWidth={1} />
-                <path
-                  data-arc-pulse
-                  d={d}
-                  fill="none"
-                  stroke={color}
-                  strokeWidth={1.6}
-                  strokeLinecap="round"
-                  style={{ filter: `drop-shadow(0 0 3px ${color})` }}
-                />
+                {/* faint baseline arc */}
+                <path d={d} fill="none" stroke={color} strokeOpacity={0.14} strokeWidth={0.8} />
+                <path id={id} d={d} fill="none" stroke="none" />
+
+                {reduced ? (
+                  <path d={d} fill="none" stroke={color} strokeOpacity={0.55} strokeWidth={1.1} />
+                ) : (
+                  <>
+                    {[0, 0.05, 0.1, 0.16].map((offset, t) => (
+                      <circle
+                        key={t}
+                        r={t === 0 ? 2.2 : 2.2 - t * 0.4}
+                        fill={color}
+                        opacity={0}
+                        style={t === 0 ? { filter: `drop-shadow(0 0 4px ${color})` } : undefined}
+                      >
+                        <animateMotion
+                          dur={`${dur}s`}
+                          begin={`${delay + offset}s`}
+                          repeatCount="indefinite"
+                          keyPoints="0;1"
+                          keyTimes="0;1"
+                          calcMode="linear"
+                        >
+                          <mpath href={`#${id}`} />
+                        </animateMotion>
+                        <animate
+                          attributeName="opacity"
+                          values={`0;${t === 0 ? 1 : 0.55 - t * 0.12};0`}
+                          keyTimes="0;0.15;1"
+                          dur={`${dur}s`}
+                          begin={`${delay + offset}s`}
+                          repeatCount="indefinite"
+                        />
+                      </circle>
+                    ))}
+
+                    {/* impact pulse at the target */}
+                    <circle cx={b.x} cy={b.y} r={2} fill={color} opacity={0}>
+                      <animate
+                        attributeName="r"
+                        values="1;1;9"
+                        keyTimes="0;0.82;1"
+                        dur={`${dur}s`}
+                        begin={`${delay}s`}
+                        repeatCount="indefinite"
+                      />
+                      <animate
+                        attributeName="opacity"
+                        values="0;0;0.7;0"
+                        keyTimes="0;0.82;0.9;1"
+                        dur={`${dur}s`}
+                        begin={`${delay}s`}
+                        repeatCount="indefinite"
+                      />
+                    </circle>
+                  </>
+                )}
               </g>
             );
           })}
@@ -178,8 +196,11 @@ export default function IntelRadarMap() {
               >
                 {/* generous invisible hit target */}
                 <circle r={14} fill="transparent" />
-                {node.hub && (
-                  <circle data-hub-ring r={6} fill="none" stroke={color} strokeWidth={1.2} />
+                {node.hub && !reduced && (
+                  <circle r={5} fill="none" stroke={color} strokeWidth={1.1} opacity={0.7}>
+                    <animate attributeName="r" values="5;16;5" dur="2.6s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.7;0;0.7" dur="2.6s" repeatCount="indefinite" />
+                  </circle>
                 )}
                 <circle
                   r={isActive ? 5 : node.hub ? 4 : 3}

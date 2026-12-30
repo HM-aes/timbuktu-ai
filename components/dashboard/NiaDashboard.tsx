@@ -47,12 +47,12 @@ export default function NiaDashboard() {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-svh max-w-[1440px] flex-col px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex min-h-svh max-w-[1440px] flex-col px-4 sm:px-6 lg:h-svh lg:overflow-hidden lg:px-8">
         <HeaderBar view={view} onViewChange={setView} />
 
-        <div className="grid flex-1 grid-cols-1 items-stretch gap-5 pb-6 lg:min-h-0 lg:grid-cols-12">
+        <div className="grid flex-1 grid-cols-1 items-stretch gap-5 pb-6 lg:min-h-0 lg:grid-cols-12 lg:pb-4">
           {/* LEFT · col-span-3 */}
-          <div className="flex flex-col gap-5 lg:col-span-3 lg:min-h-0">
+          <div className="flex flex-col gap-5 lg:col-span-3 lg:min-h-0 lg:overflow-y-auto lg:pr-1">
             <AgentSidebar />
             <BriefsTelemetryCard />
             <div className="mt-auto pt-2">
@@ -87,7 +87,7 @@ export default function NiaDashboard() {
           </div>
 
           {/* RIGHT · col-span-3 */}
-          <div className="lg:col-span-3 lg:min-h-0">
+          <div className="lg:col-span-3 lg:min-h-0 lg:overflow-y-auto lg:pl-1">
             <SkillsBentoGrid
               onOpenSkill={setActiveSkill}
               cachedOnly={cachedOnly}
